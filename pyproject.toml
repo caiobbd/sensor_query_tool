@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=74.1.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensor-querry-tool"
+version = "0.1.0"
+description = "Sensor evidence tooling and agent scaffolding for HEX failure mode investigations."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.1",
+    "pydantic>=2.9",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "langfuse>=3.12",
+]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.1"]
+dev = ["pytest>=8.3"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
